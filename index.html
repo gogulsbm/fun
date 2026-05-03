@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Business Intelligence Made Simple</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Design system variables */
+    :root {
+      --bg-primary: #ffffff;
+      --bg-surface: #f7f6f3;
+      --border-color: #e9e9e7;
+      --text-primary: #1a1a1a;
+      --cta-primary: #000000;
+      --cta-hover: #2d2d2d;
+      --cta-text: #ffffff;
+
+      --font-family: 'Geist', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-size-base: 16px;
+      --font-size-hero: 64px;
+      --font-weight-base: 400;
+      --font-weight-semibold: 600;
+      --line-height-base: 1.7;
+      --letter-spacing-tight: -0.03em;
+
+      --spacing-section: 96px;
+      --spacing-lg: 48px;
+      --spacing-md: 32px;
+      --spacing-sm: 16px;
+      --spacing-xs: 8px;
+
+      --radius: 8px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+      --max-width: 1100px;
+      --transition-button: background 180ms ease, transform 120ms ease;
+      --transition-nav: transform 200ms ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-family);
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-base);
+      line-height: var(--line-height-base);
+      color: var(--text-primary);
+      background: var(--bg-primary);
+    }
+
+    /* Container */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: var(--spacing-sm) 0;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: var(--spacing-lg);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-primary);
+      position: relative;
+      font-weight: 500;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--text-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition-nav);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      padding: var(--spacing-xs) var(--spacing-sm);
+      background: var(--cta-primary);
+      color: var(--cta-text);
+      border: 1px solid var(--cta-primary);
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-button);
+    }
+
+    .nav-cta:hover {
+      background: var(--cta-hover);
+      border-color: var(--cta-hover);
+      transform: scale(1.01);
+    }
+
+    /* Main content offset for fixed nav */
+    main {
+      margin-top: 60px;
+    }
+
+    /* Hero section */
+    .hero {
+      padding: var(--spacing-section) 0;
+      position: relative;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-lg);
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: var(--font-size-hero);
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.1;
+      letter-spacing: var(--letter-spacing-tight);
+      margin-bottom: var(--spacing-md);
+      opacity: 0;
+      animation: fadeUpHero 600ms ease-out forwards;
+    }
+
+    .hero-text p {
+      font-size: 20px;
+      color: #666;
+      margin-bottom: var(--spacing-lg);
+      opacity: 0;
+      animation: fadeUpHero 600ms ease-out forwards 120ms;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: var(--spacing-sm);
+      opacity: 0;
+      animation: fadeUpHero 600ms ease-out forwards 240ms;
+    }
+
+    .btn {
+      padding: 12px 32px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      cursor: pointer;
+      border: 1px solid;
+      transition: var(--transition-button);
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--cta-primary);
+      color: var(--cta-text);
+      border-color: var(--cta-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--cta-hover);
+      border-color: var(--cta-hover);
+      transform: scale(1.01);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface);
+      transform: scale(1.01);
+    }
+
+    .dashboard-preview {
+      perspective: 1000px;
+      opacity: 0;
+      animation: fadeUpHero 600ms ease-out forwards 360ms;
+    }
+
+    .dashboard-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--spacing-md);
+      box-shadow: var(--shadow-sm);
+      transform: rotateX(4deg);
+      animation: floatDashboard 4s ease-in-out infinite;
+    }
+
+    .dashboard-header {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .dashboard-sidebar {
+      width: 60px;
+      background: var(--bg-primary);
+      border-right: 1px solid var(--border-color);
+      padding: var(--spacing-sm) 0;
+      border-radius: 4px;
+    }
+
+    .sidebar-item {
+      height: 32px;
+      margin: var(--spacing-xs) var(--spacing-xs);
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+
+    .sidebar-item:first-child {
+      background: var(--text-primary);
+    }
+
+    .dashboard-main {
+      flex: 1;
+    }
+
+    .dashboard-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .metric-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: var(--spacing-sm);
+      border-radius: 4px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: #999;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .dashboard-chart {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: var(--spacing-sm);
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 80px;
+    }
+
+    .chart-bar {
+      flex: 1;
+      background: var(--text-primary);
+      border-radius: 2px;
+      opacity: 0.6;
+    }
+
+    .chart-bar:nth-child(1) { height: 40%; }
+    .chart-bar:nth-child(2) { height: 65%; }
+    .chart-bar:nth-child(3) { height: 45%; }
+    .chart-bar:nth-child(4) { height: 80%; }
+    .chart-bar:nth-child(5) { height: 55%; }
+    .chart-bar:nth-child(6) { height: 70%; }
+
+    /* Features section */
+    .features {
+      padding: var(--spacing-section) 0;
+      background: var(--bg-primary);
+    }
+
+    .features-header {
+      text-align: center;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .features-header h2 {
+      font-size: 48px;
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-sm);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-lg);
+    }
+
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--spacing-lg);
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      transition: opacity 600ms ease-out, transform 600ms ease-out;
+    }
+
+    .feature-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--text-primary);
+      border-radius: 6px;
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cta-text);
+      font-size: 24px;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .feature-card p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Social proof section */
+    .social-proof {
+      padding: var(--spacing-section) 0;
+      background: var(--bg-primary);
+    }
+
+    .proof-header {
+      text-align: center;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .proof-header h2 {
+      font-size: 48px;
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-sm);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-lg);
+    }
+
+    .testimonial-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--spacing-lg);
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      transition: opacity 600ms ease-out, transform 600ms ease-out;
+    }
+
+    .testimonial-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .testimonial-text {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: var(--spacing-md);
+      color: #333;
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .testimonial-title {
+      font-size: 12px;
+      color: #999;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: var(--text-primary);
+      color: var(--cta-text);
+      padding: var(--spacing-section) 0;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      font-size: 48px;
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-lg);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .cta-banner .btn {
+      background: var(--cta-text);
+      color: var(--text-primary);
+      border-color: var(--cta-text);
+    }
+
+    .cta-banner .btn:hover {
+      background: #f0f0f0;
+      border-color: #f0f0f0;
+      transform: scale(1.01);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: var(--spacing-lg) 0;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .footer-section h3 {
+      font-weight: 600;
+      margin-bottom: var(--spacing-sm);
+      font-size: 14px;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    .footer-section a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-xs);
+      font-size: 14px;
+      transition: color 200ms ease;
+    }
+
+    .footer-section a:hover {
+      color: #999;
+    }
+
+    .footer-divider {
+      border-top: 1px solid var(--border-color);
+      padding-top: var(--spacing-lg);
+    }
+
+    .footer-copyright {
+      font-size: 12px;
+      color: #999;
+    }
+
+    /* Animations */
+    @keyframes fadeUpHero {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatDashboard {
+      0%, 100% {
+        transform: rotateX(4deg) translateY(0px);
+      }
+      50% {
+        transform: rotateX(4deg) translateY(-6px);
+      }
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      :root {
+        --font-size-hero: 40px;
+        --spacing-section: 64px;
+        --spacing-lg: 32px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .features-grid,
+      .testimonial-grid,
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .features-header h2,
+      .proof-header h2,
+      .cta-banner h2 {
+        font-size: 32px;
+      }
+
+      .dashboard-preview {
+        margin-top: var(--spacing-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-content">
+      <a href="#" class="nav-logo">Dashboard</a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#proof">Testimonials</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <a href="#" class="nav-cta">Get Started</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Business intelligence that scales with your team</h1>
+            <p>Real-time insights, collaborative workflows, and the simplicity you deserve.</p>
+            <div class="hero-buttons">
+              <a href="#" class="btn btn-primary">Start free</a>
+              <a href="#" class="btn btn-secondary">See demo</a>
+            </div>
+          </div>
+          <div class="dashboard-preview">
+            <div class="dashboard-card">
+              <div class="dashboard-header">
+                <div class="dashboard-sidebar">
+                  <div class="sidebar-item"></div>
+                  <div class="sidebar-item"></div>
+                  <div class="sidebar-item"></div>
+                  <div class="sidebar-item"></div>
+                  <div class="sidebar-item"></div>
+                </div>
+                <div class="dashboard-main">
+                  <div class="dashboard-metrics">
+                    <div class="metric-card">
+                      <div class="metric-label">MRR</div>
+                      <div class="metric-value">$42.8K</div>
+                    </div>
+                    <div class="metric-card">
+                      <div class="metric-label">Active Users</div>
+                      <div class="metric-value">1,284</div>
+                    </div>
+                  </div>
+                  <div class="dashboard-chart">
+                    <div class="chart-bar"></div>
+                    <div class="chart-bar"></div>
+                    <div class="chart-bar"></div>
+                    <div class="chart-bar"></div>
+                    <div class="chart-bar"></div>
+                    <div class="chart-bar"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features">
+      <div class="container">
+        <div class="features-header">
+          <h2>Built for teams that move fast</h2>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Real-time Analytics</h3>
+            <p>Track metrics that matter. Updates flow in as they happen, no refresh needed. Make decisions with confidence.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🔗</div>
+            <h3>Instant Collaboration</h3>
+            <p>Comments, mentions, and shared dashboards bring your team together. Leave silos behind and work as one.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Lightning Fast</h3>
+            <p>No bloat, no lag. Built from first principles for speed. Every interaction feels instant and effortless.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section id="proof" class="social-proof">
+      <div class="container">
+        <div class="proof-header">
+          <h2>Loved by teams everywhere</h2>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <div class="testimonial-text">
+              "This replaced four different tools we were paying for. Our team got more visibility in one week than we had in months. It's exactly what we needed."
+            </div>
+            <div class="testimonial-author">Sarah Chen</div>
+            <div class="testimonial-title">Founder, Growth Labs</div>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-text">
+              "Simple doesn't mean dumb. The depth is there when you need it, but the defaults are perfect. No learning curve."
+            </div>
+            <div class="testimonial-author">Marcus Reid</div>
+            <div class="testimonial-title">VP Analytics, TechCore</div>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-text">
+              "We migrated from our legacy system in two days. The onboarding was frictionless and support was phenomenal every step."
+            </div>
+            <div class="testimonial-author">Priya Patel</div>
+            <div class="testimonial-title">Operations Director, DataFlow</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+      <div class="container">
+        <h2>Ready to move faster?</h2>
+        <a href="#" class="btn btn-primary">Get started free</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Product</h3>
+          <a href="#">Features</a>
+          <a href="#">Pricing</a>
+          <a href="#">Security</a>
+          <a href="#">Updates</a>
+        </div>
+        <div class="footer-section">
+          <h3>Company</h3>
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="footer-section">
+          <h3>Resources</h3>
+          <a href="#">Docs</a>
+          <a href="#">API</a>
+          <a href="#">Community</a>
+          <a href="#">Support</a>
+        </div>
+        <div class="footer-section">
+          <h3>Legal</h3>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="footer-divider">
+        <p class="footer-copyright">© 2026 Dashboard. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for scroll-triggered animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          const delay = index * 80;
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+            entry.target.style.transform = 'translateY(0)';
+          }, delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Observe feature cards and testimonial cards
+    document.querySelectorAll('.feature-card, .testimonial-card').forEach((card) => {
+      card.style.transform = 'translateY(20px)';
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>
